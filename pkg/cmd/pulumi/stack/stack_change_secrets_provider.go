@@ -49,7 +49,8 @@ func newStackChangeSecretsProviderCmd() *cobra.Command {
 		Use:   "change-secrets-provider",
 		Short: "Change the secrets provider for a stack",
 		Long: "Change the secrets provider for a stack. " +
-			"Valid secret providers types are `default`, `passphrase`, `awskms`, `azurekeyvault`, `gcpkms`, `hashivault`.\n\n" +
+			"Valid secret providers types are `default`, `passphrase`, `awskms`, `azurekeyvault`, " +
+			"`gcpkms`, `hashivault`, `ocikms`.\n\n" +
 			"To change to using the Pulumi Default Secrets Provider, use the following:\n" +
 			"\n" +
 			"pulumi stack change-secrets-provider default" +
@@ -65,7 +66,12 @@ func newStackChangeSecretsProviderCmd() *cobra.Command {
 			"\"azurekeyvault://mykeyvaultname.vault.azure.net/keys/mykeyname\"`\n" +
 			"* `pulumi stack change-secrets-provider " +
 			"\"gcpkms://projects/<p>/locations/<l>/keyRings/<r>/cryptoKeys/<k>\"`\n" +
-			"* `pulumi stack change-secrets-provider \"hashivault://mykey\"`",
+			"* `pulumi stack change-secrets-provider \"hashivault://mykey\"`\n" +
+			"* `pulumi stack change-secrets-provider \"ocikms://<crypto-endpoint>/<key-ocid>\"`\n" +
+			"\n" +
+			"OCI uses API-key credentials from the OCI configuration file/profile by default.\n" +
+			"Select them with `OCI_CLI_CONFIG_FILE` and `OCI_CLI_PROFILE`, or set\n" +
+			"`OCI_CLI_AUTH=instance_principal` to use the OCI instance identity.",
 		RunE: func(cmd *cobra.Command, args []string) error {
 			ctx := cmd.Context()
 			if scspcmd.stdout == nil {
