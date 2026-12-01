@@ -121,9 +121,11 @@ async function run(
     // Install the codepaths-app fixture used by the computeCodePaths test.
     await install(packageManager, path.join(tmpDir, "codepaths-app"), pnpmVersion);
 
-    await execa("npx", ["--no-install", "tsc"], { cwd: tmpDir });
+    const execCommand = packageManager === "pnpm" ? "corepack" : "npx";
+    const execArgs = packageManager === "pnpm" ? ["pnpm", "exec"] : ["--no-install"];
+    await execa(execCommand, [...execArgs, "tsc"], { cwd: tmpDir });
 
-    await execa("npx", ["--no-install", "mocha", "--timeout", "30000", "test.js"], {
+    await execa(execCommand, [...execArgs, "mocha", "--timeout", "30000", "test.js"], {
         cwd: tmpDir,
         stdio: "inherit",
         env: { CLOSURE_TEST_PACKAGE_MANAGER: packageManager, COREPACK_ENABLE_DOWNLOAD_PROMPT: "0" },

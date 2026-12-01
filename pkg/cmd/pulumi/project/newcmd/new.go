@@ -533,7 +533,12 @@ func NewNewCmd() *cobra.Command {
 			"* `pulumi new --secrets-provider=\"awskms://1234abcd-12ab-34cd-56ef-1234567890ab?region=us-east-1\"`\n" +
 			"* `pulumi new --secrets-provider=\"azurekeyvault://mykeyvaultname.vault.azure.net/keys/mykeyname\"`\n" +
 			"* `pulumi new --secrets-provider=\"gcpkms://projects/p/locations/l/keyRings/r/cryptoKeys/k\"`\n" +
-			"* `pulumi new --secrets-provider=\"hashivault://mykey\"`" +
+			"* `pulumi new --secrets-provider=\"hashivault://mykey\"`\n" +
+			"* `pulumi new --secrets-provider=\"ocikms://<crypto-endpoint>/<key-ocid>\"`\n" +
+			"\n" +
+			"OCI uses API-key credentials from the OCI configuration file/profile by default.\n" +
+			"Select them with `OCI_CLI_CONFIG_FILE` and `OCI_CLI_PROFILE`, or set\n" +
+			"`OCI_CLI_AUTH=instance_principal` to use the OCI instance identity." +
 			"\n\n" +
 			"To create a project from a specific source control location, pass the url as follows e.g.\n" +
 			"* `pulumi new https://gitlab.com/<user>/<repo>`\n" +
